@@ -13,12 +13,32 @@ import { test, expect } from '@playwright/test';
 
 // RECORDING A: Check off "Finish the React lab" and check that the counter says "1 task left".
 // Paste your recording here.
+test('checking off task counter change', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await page.getByRole('checkbox', { name: 'Finish the React lab' }).check();
+  await page.getByText('task left').click();
+});
 
 
 // RECORDING B: Delete both starting tasks and check that "Nothing to do. Nice work." appears.
 // Paste your recording here.
+test('deleting tasks', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await page.getByRole('button', { name: 'Delete Read the Playwright' }).click();
+  await page.getByRole('button', { name: 'Delete Finish the React lab' }).click();
+  await page.getByText('Nothing to do. Nice work.').click();
+});
+
 
 
 // RECORDING C: Add a task, check it off, click the "Done" filter, and check that your task is visible.
 // Paste your recording here.
+test('adding task and checking done filter', async ({ page }) => {
+  await page.goto('http://localhost:5173/');
+  await page.getByText('Class To-Do ListNew').click();
+  await page.getByRole('textbox', { name: 'New task' }).fill('Recording C');
+  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByRole('checkbox', { name: 'Recording C' }).check();
+  await page.getByRole('button', { name: 'Done' }).click();
+});
 
